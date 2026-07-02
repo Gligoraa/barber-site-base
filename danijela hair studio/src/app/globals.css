@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fff8f4;
+  --foreground: #2f2430;
+  --surface: rgba(255, 250, 247, 0.78);
+  --surface-strong: rgba(255, 246, 240, 0.96);
+  --rose: #a8616e;
+  --rose-soft: #eac9c7;
+  --wine: #5f3a46;
+  --champagne: #dfc29a;
+  --sage: #c5d0bf;
+  --line: rgba(95, 58, 70, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(234, 201, 199, 0.8), transparent 35%),
+    radial-gradient(circle at 85% 12%, rgba(223, 194, 154, 0.4), transparent 24%),
+    linear-gradient(180deg, #fffdfb 0%, #fff6f1 52%, #fffaf6 100%);
+  color: var(--foreground);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3), transparent 90%);
+  opacity: 0.45;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+.glass-card {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 24px 80px rgba(122, 76, 89, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(18px);
+}
+
+.section-shell {
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 97, 110, 0.18);
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.55rem 0.95rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.section-label::before {
+  content: "";
+  height: 0.45rem;
+  width: 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--rose), var(--champagne));
+}
+
+.section-title {
+  font-family: var(--font-cormorant), ui-serif, Georgia, serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.section-copy {
+  max-width: 40rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(47, 36, 48, 0.76);
+}
+
+.accent-gradient {
+  background: linear-gradient(135deg, var(--rose) 0%, #c6897f 38%, #f0c98d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.soft-outline {
+  border: 1px solid var(--line);
+}
+
+.floating-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(14px);
+  opacity: 0.75;
+}
+
+@media (max-width: 767px) {
+  .section-shell {
+    width: min(100% - 1.25rem, 100%);
+  }
+}
